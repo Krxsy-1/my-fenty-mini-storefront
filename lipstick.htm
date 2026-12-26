@@ -1,241 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="lipgloss" content="Lipgloss.">
-    <title>Fenty Lipglosses</title>
-    <style>
-        body {
-            font-family: serif;
-            background-color: #f0f0f0;
-            padding: 20px;
-        }
-        select, button {
-            padding: 10px;
-            font-size: 1em;
-            margin-top: 20px;
-        }
-        .gloss-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-        .product-options {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            width: 220px;
-        }
-        a:link {
-            color: black;
-            text-decoration: none;
-        }
-        a:hover {
-            color: #f1959f;
-            text-decoration: underline;
-        }
-        header {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-        }
-        button {
-            background-color: #f1959f;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        h1 {
-            font-family: serif;
-            font-size: 2em;
-            color: #333;
-        }
-        p {
-            font-family: serif;
-            font-size: 1.2em;
-            color: #666;
-        }
-        footer {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-            font-size: 0.9em;
-        }
-        img {
-            max-width: 100%;  /* makes image shrink with screen */
-            height: auto;     /* keeps proportions */
-            display: block;
-            margin: 0 auto;   /* centers it */
-        }
-        .popup {
-            position: fixed;
-            top: 20px;
-            right: -300px; /* start hidden */
-            background: #f1959f;
-            color: #fff;
-            padding: 15px 20px;
-            border-radius: 10px;
-            font-size: 1em;
-            font-weight: bold;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-            transition: all 0.5s ease;
-            z-index: 1000;
-        }
-
-        .popup.show {
-            right: 20px; /* slide in */
-        }
-        @media (max-width: 600px) {
-            img {
-                max-width: 90%;   /* shrink further on phones */
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lip gloss | Petalune</title>
+  <meta name="description" content="Lip gloss from Petalune, a practice storefront by Kris.">
+  <meta name="theme-color" content="#edeaed">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <img src="https://th.bing.com/th/id/R.420c6b8633ff74705786f9e91a6f8f13?rik=Ja2u2jwQmqdRsA&pid=ImgRaw&r=0" 
-        alt="Fenty beauty glosses" style="width: 600px; height: auto;">
-        <h1>LIPGLOSSES</h1>
-        <p>Select your preferred shade of lipgloss:</p>
-    </header> 
-    <br><br><br>
-    <div class="gloss-container"> 
-        <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026657983-Fenty-Beauty-Gloss-Bomb-Heat-Lip-Lumi_96305668ab7f8d35d216a1fc7ec6257532af7362_1748865900.png" 
-            alt="Fenty Beauty Luminizer + Plumper Lavender" style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Lavender
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Lavender', 42)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026654630-Fenty-Beauty-Gloss-Bomb-Heat-Lip-Luminzer--Plumper-01-Hot-Cherry_3e16a9abe94c79338fae02bd554876721a1e9558_1621630615.png" 
-            alt="Fenty Beauty Luminizer + Plumper 01 Hot Cherry" style="width: 200px; height: auto;">   
-            <br>
-            Fenty Beauty Luminizer + Plumper Hot Cherry
-            <p>$42</p>
-            <br>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Hot Cherry', 42)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026657662-Fenty-Beauty-Gloss-Bomb-Heat-Universal-Lip-Luminizer-Plumper-02-FuY_1cd7dc8a6051632e428647c0403b5fd24ef481b1_1630043926.png" 
-            alt="Fenty Beauty Luminizer + Plumper Fu$$t Heat" style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Fu$$y Heat
-            <p>$42</p>
-           <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Fu$$y Heat', 42)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026657655-Fenty-Beauty-Gloss-Bomb-Heat-Universal-Lip-Luminizer-Plumper-03-Fen_100c5b8be58a99667fc5fc47adaee33c5a7d0be2_1630043928.png" 
-            alt="Fenty Beauty Gloss Bomb Ice" style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Glow Heat
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Glow Heat', 42)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026662369-Fenty-Beauty-Gloss-Bomb-Universal-Lip-Luminizer-Fuchsia-Flex_8d88114a5ca8494b0f21b2caf1da196c335bc842_1704776411.png" 
-            alt="Fenty Beauty Gloss Bomb Universal Lip Luminizer in Fuchsia Flex shade with a metallic 
-            pink gloss inside a clear rectangular tube and a shiny rose gold cap. The product is standing 
-            upright against a plain white background. The text Fenty Beauty is printed vertically on the tube. 
-            The overall tone is vibrant and luxurious." 
-            style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Gloss Fuchia Flex
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Gloss Fuchia Flex', 42)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026657679-Fenty-Beauty-Gloss-Bomb-Heat-Universal-Lip-Luminizer-Plumper-04-Hot_ea788a9b8dadfb84387184f4f11f7a9eae083a1d_1630043924.png" 
-            alt="Fenty Beauty Luminizer + Plumper Hot Chocolit Heat" 
-            style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Hot Chocolit Heat
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Hot Chocolit Heat', 42)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026657532-Fenty-Beauty-Gloss-Bomb-Heat-Lip-Luminizer-Plumper-05-Lemon-Lava_3b65d93f83ca1a7e8fd71b34b749b7ba432ff4dd_1640851604.png" 
-            alt="Fenty Beauty Luminizer + Plumper Lemon Lava" style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Lemon Lava
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Lemon Lava', 42)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026662536-Fenty-Beauty-Gloss-Bomb-Heat-Lip-Lumi_b48ff79ec664edff824e34224e5cd97341fc0fd7_1724057161.png" 
-            alt="Fenty Beauty Luminizer + Plumper Glass Slipper" style="width: 200px; height: auto;">
-            <br>
-            Fenty Beauty Luminizer + Plumper Glass Slipper
-            <p>$42</p>
-            <button type="button" onclick="addToCart('Fenty Beauty Luminizer + Plumper Glass Slipper', 42)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026669528-Fenty-Beauty-Gloss-Bomb-Universal-Lip-Luminizer-Riri_c2dc580dbe08bd4ba12e44a6826d1cdb9db9e02f_1685938997.png" 
-            alt="Gloss Bomb Universal Lip Plumper Riri" style="width: 200px; height: auto;">
-            <br>
-            Gloss Bomb Universal Lip Plumper Riri
-            <p>$38</p>
-            <button type="button" onclick="addToCart('Gloss Bomb Universal Lip Plumper Riri', 38)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026666879-Fenty-Beauty-Gloss-Bomb-Universal-Lip_bfaae6aaa0f258b88ada73e6da3d7f48cb1631fc_1724056735.png" 
-            alt="Gloss Bomb Universal Lip Plumper Champ Stamp Fantasy" style="width: 200px; height: auto;">
-            <br>
-            Gloss Bomb Universal Lip Plumper Champ Stamp Fantasy
-            <p>$38</p>
-            <button type="button" onclick="addToCart('Gloss Bomb Universal Lip Plumper Champ Stamp Fantasy', 38)">Add to Cart</button>
-       </div>
-       <br>
-       <div class="product-options">
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026642842-Fenty-Gloss-Bomb-Universal-Lip-Luminizer-Sweet-Mouth_1d434f0572914db7f27cd4a2fc5f5fb41f5af1b5_1578385734.png" 
-            alt="Gloss Bomb Universal Lip Plumper Sweet Mouth" style="width: 200px; height: auto;">
-            <br>
-            Gloss Bomb Universal Lip Plumper Sweet Mouth
-            <p>$38</p>
-            <button type="button" onclick="addToCart('Gloss Bomb Universal Lip Plumper Sweet Mouth', 38)">Add to Cart</button>
-       </div>
+<body data-page="gloss">
+  <div id="topbar"></div>
+  <header>
+    <div id="header-art"></div>
+    <h1>Lip gloss</h1>
+    <p>Pick your shade of lip gloss.</p>
+  </header>
+
+  <main>
+    <div class="products" id="products"></div>
+    <div class="page-links">
+      <a class="btn" href="checkout.htm">See cart</a>
+      <a href="index.html">Back to store</a>
     </div>
-    <br>
-    <br>
-    <a href="checkout.htm">
-    <button style="background-color:#f1959f; color:black; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
-    See Checkout
-    </button>
-    </a>
-    <a href="index.html">Go back to store</a>
+  </main>
 
-    <div id="popup" class="popup">Added to cart!</div>
+  <footer>
+    <p>Petalune is a made-up brand. This is a practice storefront by Kris, so nothing here is really for sale.</p>
+  </footer>
+
+  <noscript><p>Turn on JavaScript to see the products and use the cart.</p></noscript>
+  <script src="products.js"></script>
+  <script src="art.js"></script>
+  <script src="store.js"></script>
 </body>
-<script>
-    function addToCart(name, price, image) {
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-        cart.push({name, price, image});
-        localStorage.setItem("cart", JSON.stringify(cart));
-        alert(name + " added to cart!");
-
-        const popup = document.getElementById("popup");
-        popup.innerText = `${name} added to cart 🛒`;
-        popup.classList.add("show");
-
-      // Hide after 3 seconds
-        setTimeout(() => {
-        popup.classList.remove("show");
-        }, 3000);
-    }
-</script>
 </html>
