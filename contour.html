@@ -1,175 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fenty Contour</title>
-    <style>
-       body {
-            font-family: sans;
-            background-color: #f0f0f0;
-            padding: 20px;
-        }
-        select, button {
-            padding: 10px;
-            font-size: 1em;
-            margin-top: 20px;
-        }
-        .contour-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-        .product-options {
-            background-color: #fff;
-            border: #ddd;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            width: 220px;
-        }
-        a:link {
-            color: black;
-            text-decoration: underline;
-        }
-        a:hover {
-            color: #f1959f;
-            text-decoration: underline;
-        }
-        header {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-        }
-        button {
-            background-color: #f1959f;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        footer {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-            font-size: 0.9em;
-        }
-        h1 {
-            font-size: 2em;
-            color: #333;
-        }
-        p {
-            font-size: 1.2em;
-            color: #666;
-        } 
-        img {
-            max-width: 100%;  /* makes image shrink with screen */
-            height: auto;     /* keeps proportions */
-            display: block;
-            margin: 0 auto;   /* centers it */
-        }
-        .popup {
-            position: fixed;
-            top: 20px;
-            right: -300px; /* start hidden */
-            background: #f1959f;
-            color: #fff;
-            padding: 15px 20px;
-            border-radius: 10px;
-            font-size: 1em;
-            font-weight: bold;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-            transition: all 0.5s ease;
-            z-index: 1000;
-        }
-
-        .popup.show {
-            right: 20px; /* slide in */
-        }
-        @media (max-width: 600px) {
-            img {
-                max-width: 90%;   /* shrink further on phones */
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contour | Fenty Mini</title>
+  <meta name="description" content="Contour from Fenty Beauty, on an unofficial practice storefront by Kris.">
+  <meta name="theme-color" content="#edeaed">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-   <header>
-    <img src="https://kosmetista.in/wp-content/uploads/2021/12/Fenty-Beauty-matchstick-2-768x960.jpg" 
-    alt="Fenty Contour and bronzers" style="width: 500px; height: auto;">
-    <h1>CONTOUR</h1>
-    <p>Select your preferrred shade:</p>
-   </header> 
-   <br><br><br>
-   <div class="contour-container">
-    <div class="product-options">
-        <br>
-        <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026664073-Fenty-Beauty-Match-Stix-Matte-Contour_09df1bc7ee42f167b8a78836a98b0ef85227ea7f_1711104769.png" 
-        alt="Match Stix Matte Contour Skinstick Suedish" style="width: 100%; height: auto;">
-        <br>
-        Match Stix Matte Contour Skinstick Suedish
-        <p>$49</p>
-        <br>
-        <button onclick="addToCart('Match Stix Matte Contour Skinstick Suedish', 49)">Add to Cart</button>
+<body data-page="contour">
+  <p class="note">Unofficial practice project by Kris. Nothing here is for sale.</p>
+  <div id="topbar"></div>
+  <header>
+    <div id="header-art"></div>
+    <h1>Contour</h1>
+    <p>Pick your contour shade.</p>
+  </header>
+
+  <main>
+    <div class="products" id="products"></div>
+    <div class="page-links">
+      <a class="btn" href="checkout.htm">See cart</a>
+      <a href="index.html">Back to store</a>
     </div>
-    <div class="product-options">
-        <br>
-        <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026664066-Fenty-Beauty-Match-Stix-Matte-Contour_b936feae6bebd58c188db53eaddb804683e07d6c_1711104767.png" 
-        alt="Match Stix Matte Contour Skinstick Amber Suede" style="width: 100%; height: auto;">
-        <br>
-        Match Stix Matte Contour Skinstick Amber Suede
-        <p>$49</p>
-        <br>
-        <button onclick="addToCart('Match Stix Matte Contour Skinstick Amber Suede', 49)">Add to Cart</button>
-   </div>
-   <div class="product-options">
-        <br>
-        <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026664035-Fenty-Beauty-Match-Stix-Matte-Contour_7f485bc837afa4c0da446268ca0c252d47bea9ed_1711104762.png" 
-        alt="Match Stix Matte Contour Skinstick Amber" style="width: 100%; height: auto;">
-        <br>
-        Match Stix Matte Contour Skinstick Ebony
-        <p>$49</p>
-        <br>
-        <button onclick="addToCart('Match Stix Matte Contour Skinstick Ebony', 49)">Add to Cart</button>
-   </div>
-   <div class="product-options">
-        <br>
-        <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026664059-Fenty-Beauty-Match-Stix-Matte-Contour_80a95dd2eba933ed8b61790c4d9f77f0a4b25605_1711104766.png" 
-        alt="Match Stix Matte Contour Skinstick Soft Amber" style="width: 100%; height: auto;">
-        <br>
-        Match Stix Matte Contour Skinstick Soft Amber
-        <p>$49</p>
-        <br>
-        <button onclick="addToCart('Match Stix Matte Contour Skinstick Soft Amber', 49)">Add to Cart</button>
-   </div>
- </div>
- <br>
- <br>
- <br>
- <a href="checkout.htm">
-    <button style="background-color:#f1959f; color:black; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
-        See Checkout
-    </button>
- </a>
- <a href="index.html">Back to Store</a>
+  </main>
 
- <div id="popup" class="popup">Added to cart!</div>
+  <footer>
+    <p>Fan-made practice project by Kris. Not affiliated with Fenty Beauty, which owns its name, products and photos. Nothing here is for sale.</p>
+  </footer>
+
+  <noscript><p>Turn on JavaScript to see the products and use the cart.</p></noscript>
+  <script src="products.js"></script>
+  <script src="art.js"></script>
+  <script src="store.js"></script>
 </body>
-<script>
-    function addToCart(name, price, image) {
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-        cart.push({name, price, image});
-        localStorage.setItem("cart", JSON.stringify(cart));
-        alert(name + " added to cart!");
-
-        const popup = document.getElementById("popup");
-        popup.innerText = `${name} added to cart 🛒`;
-        popup.classList.add("show");
-
-      // Hide after 3 seconds
-        setTimeout(() => {
-        popup.classList.remove("show");
-        }, 3000);
-    }
-</script>
 </html>

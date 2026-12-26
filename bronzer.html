@@ -1,200 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fenty Bronzer</title>
-    <style>
-        body {
-            font-family: sans;
-            background-color: #f0f0f0;
-            padding: 20px;
-        }
-        select, button {
-            padding: 10px;
-            font-size: 1em;
-            margin-top: 20px;
-        }
-        .bronzer-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-        .product-options {
-            background-color: #fff;
-            border: #ddd;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            width: 220px;
-        }
-        a:link {
-            color: black;
-            text-decoration: underline;
-        }
-        a:hover {
-            color: #f1959f;
-            text-decoration: underline;
-        }
-        header {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-        }
-        button {
-            background-color: #f1959f;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        footer {
-            background-color: #FADADD;
-            padding: 20px;
-            text-align: center;
-            font-size: 0.9em;
-        }
-        h1 {
-            font-size: 2em;
-            color: #333;
-        }
-        p {
-            font-size: 1.2em;
-            color: #666;
-        }
-        img {
-            max-width: 100%;  /* makes image shrink with screen */
-            height: auto;     /* keeps proportions */
-            display: block;
-            margin: 0 auto;   /* centers it */
-        }
-        .popup {
-            position: fixed;
-            top: 20px;
-            right: -300px; /* start hidden */
-            background: #f1959f;
-            color: #fff;
-            padding: 15px 20px;
-            border-radius: 10px;
-            font-size: 1em;
-            font-weight: bold;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-            transition: all 0.5s ease;
-            z-index: 1000;
-        }
-
-        .popup.show {
-            right: 20px; /* slide in */
-        }
-        @media (max-width: 600px) {
-            img {
-                max-width: 90%;   /* shrink further on phones */
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bronzer | Fenty Mini</title>
+  <meta name="description" content="Bronzer from Fenty Beauty, on an unofficial practice storefront by Kris.">
+  <meta name="theme-color" content="#edeaed">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <img src="https://i.pinimg.com/736x/8d/4e/d6/8d4ed6080d1bbfebb38813946ad6402f.jpg" 
-        alt="Fenty Beauty Contour" style="width: 500px; height: auto;">
-        <h1>BRONZER</h1>
-        <p>Select your preffered shade: </p>
-    </header>
-    <br><br><br>
-    <div class="bronzer-container">
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643252-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_b84910ab4abbbb01ac76809f6d3aa96fe0bcfda0_1740398157.png" alt="Cheeks Out Freestyle Cream Bronzer-Macchiato" 
-            style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Macchiato
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Macchiato', 54, 'https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643252-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_b84910ab4abbbb01ac76809f6d3aa96fe0bcfda0_1740398157.png')">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643283-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_631dfc771d1976ae861f57f2ffe7f63883f44776_1740398063.png" 
-            alt="Cheeks Out Freestyle Cream Bronzer-Chocolate" style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Chocolate
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Macchiato', 54)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643245-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_008b1ab5ea8475cb31487bdcc6b9c1e112e61666_1740398180.png" 
-            alt="Cheeks Out Freestyle Cream Bronzer-Butta Biscuit" style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Butta Biscuit
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Butta Biscuit', 54)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643238-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_c9425963a1cfaf06db771adb208134c799ccc2dc_1740398210.png" 
-            alt="Cheeks Out Freestyle Cream Bronzer-Amber" style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Amber
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Amber', 54)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643276-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_18bdea197566a6f5d29183a19529b698d16f9331_1740398092.png" 
-            alt="Cheeks Out Freestyle Cream Bronzer-Teddy" style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Teddy
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Teddy', 54)">Add to Cart</button>
-        </div>
-        <br>
-        <div class="product-options">
-            <br>
-            <img src="https://image-optimizer-reg.production.sephora-asia.net/images/product_images/closeup_1_Product_840026643269-Fenty-Beauty-Cheeks-Out-Freestyle-Cre_7d23546152ebff8e27914d2e3202cef18f0b1ece_1740398122.png" 
-            alt="Cheeks Out Freestyle Cream Bronzer-Hunnie Glaze" style="width: 100%; height: auto;">
-            <br>
-            Cheeks Out Freestyle Cream Bronzer-Hunnie Glaze
-            <p>$54</p>
-            <br>
-            <button onclick="addToCart('Cheeks Out Freestyle Cream Bronzer-Hunnie Glaze', 54)">Add to Cart</button>
-        </div>
+<body data-page="bronzer">
+  <p class="note">Unofficial practice project by Kris. Nothing here is for sale.</p>
+  <div id="topbar"></div>
+  <header>
+    <div id="header-art"></div>
+    <h1>Bronzer</h1>
+    <p>Pick your bronzer shade.</p>
+  </header>
+
+  <main>
+    <div class="products" id="products"></div>
+    <div class="page-links">
+      <a class="btn" href="checkout.htm">See cart</a>
+      <a href="index.html">Back to store</a>
     </div>
-    <br>
-    <br>
-    <br>
-    <a href="checkout.htm">
-        <button style="background-color:#f1959f; color:black; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
-            See Checkout
-        </button>
-    </a>
-    <a href="index.html">Back to store</a>
+  </main>
 
-    <div id="popup" class="popup">Added to cart!</div>
+  <footer>
+    <p>Fan-made practice project by Kris. Not affiliated with Fenty Beauty, which owns its name, products and photos. Nothing here is for sale.</p>
+  </footer>
+
+  <noscript><p>Turn on JavaScript to see the products and use the cart.</p></noscript>
+  <script src="products.js"></script>
+  <script src="art.js"></script>
+  <script src="store.js"></script>
 </body>
-<script>
-    function addToCart(name, price, image) {
-        let cart = JSON.parse(localStorage.getItem("cart")) || [];
-        cart.push({name, price, image});
-        localStorage.setItem("cart", JSON.stringify(cart));
-        alert(name + " added to cart!");
-
-        const popup = document.getElementById("popup");
-        popup.innerText = `${name} added to cart 🛒`;
-        popup.classList.add("show");
-
-      // Hide after 3 seconds
-        setTimeout(() => {
-        popup.classList.remove("show");
-        }, 3000);
-    }
-</script>
 </html>
